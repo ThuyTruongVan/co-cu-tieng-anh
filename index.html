@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Interview for Kids</title>
+<meta name="claude:search" content="Bài phỏng vấn tiếng Anh cho trẻ mẫu giáo: cô Cú đọc câu hỏi, bé trả lời bằng giọng nói hoặc gõ chữ, trang chấm Đúng hoặc Chưa đúng và gợi ý câu mẫu. Có 11 chủ đề như gia đình, màu sắc, động vật, thời tiết. Nền vàng, cô cú màu nâu trong bong bóng hội thoại xanh. Giống một trò chơi luyện nói (speaking test) chạy được trên iPad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, playful, encouraging — a kindergarten speaking test that feels like a game.
+IDEA: a picture-book page where a friendly owl teacher asks questions in a speech bubble.
+PICTURE: the owl + bubble + big round mic button, the working interview itself.
+COLOUR and TYPE: sunny yellow ground, sky blue support, tomato accent; Baloo 2 + Nunito.
+LAYOUT: modest top bar, interview stage first, results list below; stacks on phones.
+*/
+/* Plain variables (no light-dark()) so older iPad Safari still shows colours */
+:root{color-scheme:light;
+--bg:#fff6d6;--card:#ffffff;--ink:#2b2416;--soft:#6d6047;--sky:#3aa0e8;--skyl:#e3f2fd;--tom:#ef5b3c;--ok:#1f9d55;--okl:#e2f7ea;--bad:#d63c2a;--badl:#fde6e2;--line:#f0e2b5;--sun:#ffd23f;--micsh:#c4402a;--micsh2:#157a40}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#1d1a10;--card:#2a2617;--ink:#fbf3dc;--soft:#c9bd9c;--sky:#5cb6f5;--skyl:#18303f;--ok:#4fd18b;--okl:#173322;--bad:#ff7a66;--badl:#3a1c17;--line:#3d3722;--sun:#e7b923;--micsh:#8f2c1c;--micsh2:#24814f}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#1d1a10;--card:#2a2617;--ink:#fbf3dc;--soft:#c9bd9c;--sky:#5cb6f5;--skyl:#18303f;--ok:#4fd18b;--okl:#173322;--bad:#ff7a66;--badl:#3a1c17;--line:#3d3722;--sun:#e7b923;--micsh:#8f2c1c;--micsh2:#24814f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{padding-bottom:0}
+header h1{font-size:clamp(28px,4vw,40px);text-wrap:balance}
+header p{margin:.4em 0 0;color:var(--soft)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:800;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--tom);color:#fff}
+.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.card{background:var(--card);border-radius:24px;border:2px solid var(--line);padding:clamp(18px,3vw,32px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.chip{background:var(--skyl);color:var(--ink);border:2px solid transparent;font-weight:600;padding:8px 14px}
+.chip[aria-pressed=true]{border-color:var(--sky);background:var(--sky);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.opt{display:flex;gap:8px;align-items:center;font-weight:600}
+.opt input[type=range]{width:140px}
+.setup-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.stage{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+.owl{width:100%;max-width:220px;margin:auto;display:block}
+.owl .beak{transform-origin:110px 112px;transition:transform .15s}
+.speaking .owl .beak{animation:talk .28s ease-in-out infinite alternate}
+@keyframes talk{to{transform:scaleY(1.5)}}
+.bubble{position:relative;background:var(--card);border:3px solid var(--sky);border-radius:28px;padding:22px 24px}
+.bubble::before{content:"";position:absolute;left:-16px;top:46px;border:14px solid transparent;border-right-color:var(--sky);border-left:0}
+.meta{color:var(--soft);font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.q{font-size:clamp(26px,3.6vw,40px);margin:8px 0 4px;text-wrap:balance}
+.q.hidden{filter:blur(9px);-webkit-filter:blur(9px);-webkit-user-select:none;user-select:none}
+.prog{height:10px;background:var(--skyl);border-radius:9px;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+.answer{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.micwrap{display:grid;justify-items:center;gap:10px}
+.mic{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;width:120px;height:120px;border-radius:50%;background:var(--tom);color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 8px 0 var(--micsh)}
+.mic svg{width:52px;height:52px}
+.miclbl{font-family:"Baloo 2",sans-serif;font-size:20px;font-weight:800;color:var(--tom);text-align:center}
+.mic.on+.miclbl,.mic.go+.miclbl{color:var(--ok)}
+.mic.on,.mic.go{background:var(--ok);box-shadow:0 8px 0 var(--micsh2)}
+.mic.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.said{font-size:20px;font-weight:600;min-height:1.6em}
+.said.empty{color:var(--soft);font-weight:400;font-size:16px}
+.typebox{display:flex;gap:8px;margin-top:10px}
+.typebox input{flex:1;font:inherit;font-size:20px;padding:14px 16px;border-radius:14px;border:3px solid var(--sky);background:var(--card);color:var(--ink);min-height:52px;-webkit-appearance:none;appearance:none}
+.ipadhelp{margin-top:10px;background:var(--skyl);border-radius:14px;padding:10px 14px;font-size:15px}
+.ipadhelp b{color:var(--tom)}
+.verdict{margin-top:18px;border-radius:20px;padding:18px 20px;display:none}
+.verdict.show{display:block}
+.verdict.ok{background:var(--okl);border:2px solid var(--ok)}
+.verdict.bad{background:var(--badl);border:2px solid var(--bad)}
+.verdict h3{font-size:26px}
+.verdict.ok h3{color:var(--ok)}.verdict.bad h3{color:var(--bad)}
+.verdict p{margin:.35em 0}
+.model{font-weight:800}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.iconbtn{display:inline-flex;gap:8px;align-items:center}
+.iconbtn svg{width:20px;height:20px}
+.score{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.score .big{font-size:clamp(56px,9vw,96px);color:var(--tom)}
+.bars{display:grid;gap:8px;margin-top:18px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.bar b{display:block;height:14px;border-radius:8px;background:var(--skyl);overflow:hidden}
+.bar b i{display:block;height:100%;background:var(--ok)}
+.bar span:last-child{text-align:right;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft)}
+.tag{font-weight:800;white-space:nowrap}.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}
+.note{font-size:13px;color:var(--soft)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){.setup-grid{grid-template-columns:1fr}.stage{grid-template-columns:1fr}.owl{max-width:130px}.bubble::before{display:none}.answer{grid-template-columns:1fr;justify-items:center;text-align:center}.answer>div{width:100%}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7em;text-align:left}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--soft);font-size:12px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?h.textContent:''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Phỏng vấn tiếng Anh cùng cô Cú</h1>
+  <p>Cô Cú đọc câu hỏi, bé bấm nút micro để trả lời, cô chấm Đúng hoặc Chưa đúng và gợi ý câu mẫu.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section id="setup" class="card">
+  <div class="setup-grid">
+    <div>
+      <h2 style="font-size:28px">Chọn chủ đề</h2>
+      <div class="chips" id="chips"></div>
+      <div class="row" style="margin-bottom:14px">
+        <label class="opt"><input type="radio" name="mode" value="order" checked> Theo thứ tự</label>
+        <label class="opt"><input type="radio" name="mode" value="rand10"> Ngẫu nhiên 10 câu</label>
+        <label class="opt"><input type="radio" name="mode" value="rand20"> Ngẫu nhiên 20 câu</label>
+      </div>
+      <div class="row" style="margin-bottom:18px">
+        <label class="opt">Tốc độ đọc <input type="range" id="rate" min="0.7" max="1.2" step="0.05" value="0.85"></label>
+        <label class="opt"><input type="checkbox" id="showText" checked> Hiện chữ câu hỏi</label>
+      </div>
+      <div class="row">
+        <button class="primary" id="startBtn">Bắt đầu phỏng vấn</button>
+        <button class="ghost iconbtn" id="testSnd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Thử âm thanh</button>
+        <span class="note" id="count"></span>
+      </div>
+    </div>
+    <svg class="owl" id="setupOwl" viewBox="0 0 220 230" aria-hidden="true"></svg>
+  </div>
+  <p class="note" id="capNote" style="margin-top:16px">Đang kết nối giọng đọc…</p>
+</section>
+
+<section id="interview" hidden>
+  <div class="stage" id="stage">
+    <svg class="owl" viewBox="0 0 220 230" aria-hidden="true">
+      <g id="owlArt">
+        <ellipse cx="110" cy="222" rx="70" ry="7" fill="#000" opacity=".12"/>
+        <path d="M40 120c0-55 30-95 70-95s70 40 70 95c0 60-30 100-70 100S40 180 40 120z" fill="#8a5a3b"/>
+        <path d="M62 140c0-30 20-50 48-50s48 20 48 50c0 42-20 70-48 70s-48-28-48-70z" fill="#f2d3a6"/>
+        <path d="M45 60l18 24M175 60l-18 24" stroke="#8a5a3b" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="80" cy="88" r="27" fill="#fff"/><circle cx="140" cy="88" r="27" fill="#fff"/>
+        <circle cx="84" cy="90" r="12" fill="#2b2416"/><circle cx="136" cy="90" r="12" fill="#2b2416"/>
+        <circle cx="88" cy="86" r="4" fill="#fff"/><circle cx="140" cy="86" r="4" fill="#fff"/>
+        <path class="beak" d="M100 108h20l-10 16z" fill="#ef9a1d"/>
+        <path d="M58 150c-14 10-18 30-10 44M162 150c14 10 18 30 10 44" stroke="#6e4630" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path d="M92 214v8M128 214v8" stroke="#ef9a1d" stroke-width="7" stroke-linecap="round"/>
+        <path d="M70 52h80l-10-18H80z" fill="#3aa0e8"/><rect x="70" y="48" width="80" height="8" rx="3" fill="#2a7fbd"/>
+      </g>
+    </svg>
+    <div class="bubble">
+      <div class="meta"><span id="topicLbl"></span><span id="numLbl"></span></div>
+      <h2 class="q" id="qText"></h2>
+      <div class="row">
+        <button class="ghost iconbtn" id="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Nghe lại</button>
+        <button class="ghost" id="reveal">Xem chữ</button>
+      </div>
+      <div class="prog"><i id="progBar"></i></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="answer">
+      <div class="micwrap">
+      <label class="mic" id="mic" role="button" tabindex="0" aria-label="Bấm để trả lời bằng giọng nói">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </label>
+      <span class="miclbl" id="micLbl">Bấm để nói</span>
+      </div>
+      <div>
+        <div class="note" id="micHint">Bấm micro rồi nói câu trả lời. Nói xong bấm lần nữa để chấm.</div>
+        <div class="said empty" id="said">Câu trả lời của bé sẽ hiện ở đây.</div>
+        <form class="typebox" id="typeForm">
+          <input id="typeIn" placeholder="Chạm vào đây để nói hoặc gõ…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" lang="en">
+          <button class="ghost" type="submit">Chấm</button>
+        </form>
+        <div class="ipadhelp" id="ipadHelp" hidden>Trên iPad: <b>chạm vào ô trả lời</b> (hoặc nút micro đỏ) để mở bàn phím, rồi bấm <b>biểu tượng micro trên bàn phím</b> và nói. Nói xong bấm nút xanh <b>Bấm để chấm</b>.<br><span class="note">Nếu bàn phím không có micro: Cài đặt › Cài đặt chung › Bàn phím › bật Đọc chính tả, và thêm bàn phím English.</span></div>
+      </div>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite">
+      <h3 id="vTitle"></h3>
+      <p id="vFeed"></p>
+      <p>Câu mẫu: <span class="model" id="vModel"></span></p>
+    </div>
+    <div class="actions">
+      <button class="ghost" id="retry">Trả lời lại</button>
+      <button class="ghost" id="skip">Bỏ qua</button>
+      <button class="primary" id="next">Câu tiếp theo</button>
+      <button class="ghost" id="stopAll" style="margin-left:auto">Kết thúc</button>
+    </div>
+  </div>
+</section>
+
+<section id="summary" class="card" hidden>
+  <div class="score">
+    <div class="big" id="scoreBig"></div>
+    <div><h2 style="font-size:30px" id="scoreTitle"></h2><p id="scoreSub" style="margin:.3em 0 0;color:var(--soft)"></p></div>
+  </div>
+  <div class="bars" id="bars"></div>
+  <table class="stack"><thead><tr><th>#</th><th>Câu hỏi</th><th>Bé trả lời</th><th>Kết quả</th><th>Câu mẫu</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="actions">
+    <button class="primary" id="redoWrong">Luyện lại các câu chưa đúng</button>
+    <button class="ghost" id="copyRes">Sao chép kết quả</button>
+    <button class="ghost" id="restart">Phỏng vấn mới</button>
+  </div>
+</section>
+
+</div></main>
+
+<script>
+{
+const T=[
+["Yourself","Bản thân",[
+ ["What is your name?","My name is …","personal"],
+ ["How old are you?","I am 5 years old.","personal"],
+ ["How are you today?","I am happy. / I feel strong. / I'm excited.","personal"],
+ ["Where do you live?","I live in Hà Nội.","personal"],
+ ["What is your dream job when you grow up?","My dream job is …","personal"]]],
+["Family","Gia đình",[
+ ["How many people are there in your family?","There are … people in my family.","personal"],
+ ["Do you have any brothers or sisters?","Yes, I do. / No, I don't.","personal"],
+ ["What do you like to do with your family?","I like to …","personal"],
+ ["Who cooks in your family?","My mom cooks in my family.","personal"],
+ ["Who do you love the most?","I love my mom / dad / baby the most.","personal"]]],
+["Colors","Màu sắc",[
+ ["What is your favorite color?","My favorite color is …","personal"],
+ ["Can you name three colors?","Blue, green, red.","fact","must name three different colours"],
+ ["What color is the sky?","The sky is blue.","fact","blue"],
+ ["What color are your clothes today?","They are red and white.","personal"],
+ ["Can you find something red?","Yes, here is something red!","personal"]]],
+["Animals","Động vật",[
+ ["What is your favorite animal?","My favorite animal is …","personal"],
+ ["Can cats fly?","No, they can't.","fact","no"],
+ ["What sound does a cow make?","A cow says moo.","fact","moo"],
+ ["Where do lions live?","Lions live in the grasslands.","fact","grassland / savanna / Africa / jungle / zoo accepted"],
+ ["Can you hop like a frog?","Yes, I can.","personal"]]],
+["Food","Thức ăn",[
+ ["What do you like to eat?","I like …","personal"],
+ ["What do you eat for breakfast?","I eat … for breakfast.","personal"],
+ ["What fruit do you like?","I like apples.","fact","names a fruit"],
+ ["Do you like ice cream?","Yes, I do.","personal"],
+ ["What is your favorite food?","My favorite food is …","personal"]]],
+["School","Trường học",[
+ ["What is your teacher's name?","My teacher's name is Alicia.","fact","Alicia"],
+ ["What do you do at school?","I play with my friends.","personal"],
+ ["Who are your best friends?","My best friend is … / My best friends are …","personal"],
+ ["What is your school's name?","My school's name is Alaska Academy.","fact","Alaska Academy"],
+ ["Do you like going to school?","Yes, I do.","personal"]]],
+["Weather","Thời tiết",[
+ ["How is the weather today?","Today it is sunny / windy / rainy.","fact","names a kind of weather"],
+ ["Do you like sunny days?","Yes, I do.","personal"],
+ ["What do you wear when it rains?","I wear a raincoat / boots / a jacket.","fact","rain clothing such as raincoat, boots, jacket, umbrella"],
+ ["Do you like snow?","Yes, I do. / No, I don't.","personal"],
+ ["What is your favorite season?","My favorite season is …","fact","names a season: spring, summer, autumn/fall, winter"]]],
+["Body Parts","Bộ phận cơ thể",[
+ ["Where are your eyes?","Here are my eyes. / My eyes are on my face.","fact","here / on my face"],
+ ["What do you do with your hands?","I clap / draw / eat with my hands.","personal"],
+ ["Can you point to your nose?","Yes, I can.","personal"],
+ ["How many fingers do you have?","I have ten fingers.","fact","ten"],
+ ["Can you wiggle your toes?","Yes, I can.","personal"]]],
+["Numbers","Số đếm",[
+ ["Can you count to ten?","One, two, three, four, five, six, seven, eight, nine, ten.","fact","counts 1 to 10 in order"],
+ ["How old are you?","I am five years old.","personal"],
+ ["What number comes after five?","It's six.","fact","six"],
+ ["Can you show me number three?","Here is number three!","fact","three"],
+ ["Can you count your toys?","Yes, I can. I have five toys.","personal"]]],
+["Toys","Đồ chơi",[
+ ["What is your favorite toy?","My favorite toy is my teddy bear.","personal"],
+ ["Do you share toys with your friends?","Yes, I do. / Sometimes I share with my friends.","personal"],
+ ["What toy do you play with every day?","I play with my toy car every day.","personal"],
+ ["Do you like building blocks?","Yes, I do. I love building blocks.","personal"],
+ ["Do you like to play with cars?","Yes, I like toy cars. / No, I like dolls better.","personal"]]],
+["Feelings","Cảm xúc",[
+ ["How do you feel today?","I feel happy.","personal"],
+ ["What makes you happy?","Playing with my friends makes me happy.","personal"],
+ ["What makes you sad?","When I lose my toy, I feel sad.","personal"],
+ ["Can you make a happy face?","This is my happy face!","personal"],
+ ["What do you do when you're scared?","When I'm scared, I hug my mom.","personal"]]]
+];
+const ALL=[];T.forEach(([en,vi,qs],ti)=>qs.forEach(([q,a,k,key])=>ALL.push({ti,topic:en,vi,q,a,k,key:key||""})));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let sel=new Set(T.map((_,i)=>i)),list=[],idx=0,results=[],tts=null,dict=null,sample=null,listening=false,buf="",partial="",graded=false;
+
+/* setup owl: copy of the stage owl (Safari won't render <use> of a hidden element) */
+$("setupOwl").innerHTML=$("owlArt").innerHTML;
+
+function chips(){$("chips").innerHTML=T.map((t,i)=>`<button class="chip" data-i="${i}" aria-pressed="${sel.has(i)}">${t[0]} · ${t[1]}</button>`).join("");
+ const n=ALL.filter(x=>sel.has(x.ti)).length;$("count").textContent=n+" câu trong các chủ đề đã chọn";$("startBtn").disabled=!n}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);chips()});
+chips();
+
+/* ---------- voice out ---------- */
+const SS=window.speechSynthesis||null;
+let enVoice=null,unlocked=false;
+function pickVoice(){if(!SS)return;const v=SS.getVoices()||[];
+ enVoice=v.find(x=>/en[-_]US/i.test(x.lang)&&/samantha|ava|allison|susan|karen|daniel/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if(SS){pickVoice();try{SS.addEventListener("voiceschanged",pickVoice)}catch(e){SS.onvoiceschanged=pickVoice}}
+/* iOS only lets speech play after a tap: speak a silent line on the first touch */
+function unlock(){if(unlocked||!SS)return;unlocked=true;try{const u=new SpeechSynthesisUtterance("a");u.volume=0;u.lang="en-US";SS.speak(u);SS.resume()}catch(e){}}
+document.addEventListener("touchend",unlock,{passive:true});document.addEventListener("click",unlock);
+
+function setSpeaking(on){$("stage").classList.toggle("speaking",on)}
+function browserSay(text,rate){
+ return new Promise(res=>{
+  if(!SS)return res();
+  let done=false;const fin=()=>{if(!done){done=true;clearTimeout(tm);res()}};
+  const tm=setTimeout(fin,Math.max(4000,text.length*140/rate));
+  const go=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";if(enVoice)u.voice=enVoice;u.rate=rate;u.onend=u.onerror=fin;SS.speak(u);if(SS.paused)SS.resume()}catch(e){fin()}};
+  /* Safari drops an utterance spoken right after cancel(): wait a moment */
+  if(SS.speaking||SS.pending){SS.cancel();setTimeout(go,120)}else go();
+ })}
+let sayId=0,ttsStarted=false,engine="";
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* Claude voice first; if it fails or stays silent for 3 s, switch to the device voice for good */
+async function say(text){
+ const my=++sayId,rate=+$("rate").value;setSpeaking(true);
+ let ok=false;
+ if(tts){
+  ttsStarted=false;
+  const p=tts.speak(text,{rate,language:"en",voice:"airy"});
+  const res=await Promise.race([
+   p.then(()=>"ok",e=>e&&e.code==="viewer_stopped"?"ok":"err:"+(e&&e.code||"lỗi")),
+   wait(3000).then(()=>ttsStarted?p.then(()=>"ok",()=>"ok"):"timeout")]);
+  if(res==="ok"){ok=true;engine="Claude"}
+  else if(my===sayId){try{tts.stop()}catch(e){}tts=null;$("capNote").textContent=capText()+" (giọng Claude không phát được: "+res.replace("err:","")+")"}
+ }
+ if(!ok&&my===sayId){engine=SS?"thiết bị":"không có";await browserSay(text,rate)}
+ if(my===sayId)setSpeaking(false)}
+function hush(){sayId++;setSpeaking(false);if(tts)try{tts.stop()}catch(e){}if(SS)try{SS.cancel()}catch(e){}}
+
+/* ---------- flow ---------- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function begin(qs){list=qs;idx=0;results=[];$("setup").hidden=true;$("summary").hidden=true;$("interview").hidden=false;window.scrollTo(0,0);show()}
+$("startBtn").addEventListener("click",()=>{unlock();
+ let qs=ALL.filter(x=>sel.has(x.ti));const m=document.querySelector("input[name=mode]:checked").value;
+ if(m!=="order")qs=shuffle(qs.slice()).slice(0,m==="rand10"?10:20);begin(qs)});
+function clearAnswer(){buf="";partial="";$("said").textContent="Câu trả lời của bé sẽ hiện ở đây.";$("said").classList.add("empty");$("typeIn").value="";micMode()}
+function show(){
+ const it=list[idx];graded=false;
+ $("topicLbl").textContent=it.topic+" · "+it.vi;$("numLbl").textContent="Câu "+(idx+1)+" / "+list.length;
+ $("qText").textContent=it.q;$("qText").classList.toggle("hidden",!$("showText").checked);
+ $("reveal").hidden=$("showText").checked;$("progBar").style.width=(idx/list.length*100)+"%";
+ clearAnswer();$("verdict").className="verdict";$("next").textContent=idx===list.length-1?"Xem kết quả":"Câu tiếp theo";
+ say(it.q)}
+$("replay").addEventListener("click",()=>say(list[idx].q));
+$("testSnd").addEventListener("click",async()=>{unlock();$("testSnd").disabled=true;
+ await say("Hello! I am Miss Owl. Can you hear me?");
+ $("testSnd").disabled=false;$("capNote").textContent=capText()+" · Vừa đọc bằng giọng: "+engine+(engine==="thiết bị"?" (nếu vẫn im: tắt chế độ Im lặng, tăng âm lượng iPad)":"")});
+$("reveal").addEventListener("click",()=>$("qText").classList.remove("hidden"));
+
+/* ---------- voice in ---------- */
+function renderSaid(){const t=(buf+" "+partial).trim();$("said").textContent=t||"…";$("said").classList.toggle("empty",!t)}
+function setListen(on){listening=on;if(!dict&&!on){$("mic").classList.remove("on");micMode();return}$("mic").classList.toggle("on",on);$("micLbl").textContent=on?"Bấm khi nói xong":"Bấm để nói";
+ $("micHint").textContent=on?"Cô đang nghe… Nói xong bấm micro lần nữa.":"Bấm micro rồi nói câu trả lời. Nói xong bấm lần nữa để chấm."}
+/* Keyboard mode (Safari / iPad): the page frame blocks the microphone, so the big
+   button opens the iPad keyboard and the child uses the keyboard's own mic key. */
+function micMode(){
+ if(dict)return;
+ const has=$("typeIn").value.trim().length>0;
+ $("mic").classList.toggle("go",has);
+ $("micLbl").textContent=has?"Bấm để chấm":"Bấm để nói";
+ $("micHint").textContent=has?"Đã có câu trả lời. Bấm nút xanh để cô chấm.":srOK?"Bấm micro rồi nói câu trả lời (lần đầu iPad sẽ hỏi quyền micro, bấm Cho phép).":"Chạm vào ô trả lời, rồi bấm micro trên bàn phím iPad và nói.";
+}
+$("typeIn").addEventListener("input",()=>{const t=$("typeIn").value.trim();$("said").textContent=t||"Câu trả lời của bé sẽ hiện ở đây.";$("said").classList.toggle("empty",!t);micMode()});
+function keyMode(){dict=null;srOK=false;$("mic").setAttribute("for","typeIn");$("ipadHelp").hidden=false;setListen(false);micMode()}
+$("mic").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("mic").click()}});
+/* Safari's own speech recognition: works when the page is opened directly (own website),
+   refused inside the claude.ai frame -> then fall back to the keyboard mic */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let srOK=!!SR,rec=null,recTimer=null;
+function srFail(msg){srOK=false;rec=null;listening=false;$("mic").classList.remove("on");$("mic").setAttribute("for","typeIn");$("ipadHelp").hidden=false;micMode();$("micHint").textContent=msg}
+function srStart(){
+ hush();buf="";partial="";renderSaid();$("typeIn").value="";
+ if(graded){graded=false;$("verdict").className="verdict"}
+ try{rec=new SR()}catch(e){srFail("Trình duyệt này không có nhận giọng nói. Chạm vào ô trả lời và dùng micro trên bàn phím nhé.");return}
+ rec.lang="en-US";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+ rec.onstart=()=>{listening=true;$("mic").classList.add("on");$("micLbl").textContent="Bấm khi nói xong";$("micHint").textContent="Cô đang nghe… Bé nói đi! Nói xong bấm micro lần nữa."};
+ rec.onresult=e=>{let fin="",tmp="";for(let i=0;i<e.results.length;i++){const x=e.results[i];x.isFinal?fin+=x[0].transcript+" ":tmp+=x[0].transcript}buf=fin.trim();partial=tmp;renderSaid();$("typeIn").value=(buf+" "+partial).trim()};
+ rec.onerror=e=>{const c=e&&e.error;
+  if(c==="not-allowed"||c==="service-not-allowed"||c==="audio-capture")srFail("Micro bị chặn ở chế độ xem này (claude.ai không cho trang dùng micro trên Safari). Chạm vào ô trả lời và dùng micro trên bàn phím iPad nhé.");
+  else if(c==="no-speech")$("micHint").textContent="Cô chưa nghe thấy gì. Bấm micro và nói to hơn nhé."};
+ rec.onend=()=>{clearTimeout(recTimer);const was=listening;listening=false;$("mic").classList.remove("on");rec=null;
+  const t=(buf+" "+partial).trim();if(t){$("typeIn").value=t;micMode();if(was)grade(t)}else if(srOK){micMode()}};
+ try{rec.start();recTimer=setTimeout(()=>{if(rec)try{rec.stop()}catch(_){}},15000)}
+ catch(e){srFail("Không bật được micro ở đây. Chạm vào ô trả lời và dùng micro trên bàn phím iPad nhé.")}
+}
+$("mic").addEventListener("click",e=>{
+ if(!dict){
+  const t=$("typeIn").value.trim();
+  if(srOK){e.preventDefault();
+   if(rec){try{rec.stop()}catch(_){}return}
+   if(t&&!graded){$("typeIn").blur();grade(t);return}
+   srStart();return}
+  if(t){e.preventDefault();$("typeIn").blur();grade(t);return}
+  hush();try{$("typeIn").focus()}catch(_){}   /* the label's own tap also focuses the box */
+  return;
+ }
+ e.preventDefault();
+ if(!listening){
+  hush();buf="";partial="";renderSaid();
+  dict.start().then(()=>setListen(true)).catch(err=>{setListen(false);
+   keyMode();try{$("typeIn").focus()}catch(_){}});
+ }else{dict.stop().then(()=>{const t=(buf+" "+partial).trim();if(t)grade(t)}).catch(()=>{})}
+});
+$("typeForm").addEventListener("submit",e=>{e.preventDefault();const t=$("typeIn").value.trim();if(t){$("typeIn").blur();$("said").textContent=t;$("said").classList.remove("empty");grade(t)}});
+
+const NUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+function ruleGrade(it,ans){
+ const a=" "+ans.toLowerCase().replace(/[^a-z0-9à-ỹ' ]/g," ")+" ";const has=w=>a.includes(" "+w);
+ let ok=true;const k=it.key.toLowerCase();
+ if(it.k==="fact"){
+  if(k==="blue")ok=has("blue");else if(k==="no")ok=has("no")||has("can't")||has("cannot");
+  else if(k==="moo")ok=has("moo")||has("mu");else if(k==="ten")ok=has("ten")||has("10");
+  else if(k==="six")ok=has("six")||has("6");else if(k==="three")ok=has("three")||has("3");
+  else if(k.startsWith("alicia"))ok=has("alicia")||has("alisha");else if(k.startsWith("alaska"))ok=has("alaska");
+  else if(k.startsWith("counts"))ok=["one","two","three","four","five","six","seven","eight","nine","ten"].every(w=>has(w)||has(String(NUM[w])));
+  else if(k.startsWith("must name three"))ok=["red","blue","green","yellow","pink","purple","orange","black","white","brown","gray","grey"].filter(w=>has(w)).length>=3;
+  else if(k.startsWith("names a season"))ok=["spring","summer","autumn","fall","winter"].some(has);
+  else if(k.startsWith("names a kind of weather"))ok=["sunny","rainy","windy","cloudy","hot","cold","snowy","cool","warm","stormy","foggy"].some(has);
+  else if(k.startsWith("rain clothing"))ok=["raincoat","boots","jacket","umbrella","coat"].some(has);
+  else if(k.startsWith("here"))ok=has("here")||has("face")||has("eyes");
+  else ok=ans.trim().split(/\s+/).length>=2;
+ } else ok=ans.trim().split(/\s+/).length>=2||/^(yes|no)\b/i.test(ans.trim());
+ return {correct:ok,feedback_vi:ok?"Bé trả lời đúng rồi!":"Câu trả lời chưa đúng ý câu hỏi, bé thử nói theo câu mẫu nhé.",better:it.a};
+}
+async function grade(ans){
+ if(graded)return;graded=true;const it=list[idx];
+ $("verdict").className="verdict show";$("vTitle").textContent="Cô đang chấm…";$("vFeed").textContent="";$("vModel").textContent="";
+ let r=null;
+ if(sample){
+  try{
+   r=await sample.json(`You grade a 5-year-old Vietnamese child's spoken English answer in a friendly speaking test. The answer came from speech-to-text, so ignore spelling, punctuation and small recognition errors.
+Question: "${it.q}"
+Reference answer from the teacher's sheet: "${it.a}"
+Question type: ${it.k==="fact"?"FACT — the answer must contain this key content: "+it.key:"PERSONAL — any sensible, relevant answer about the child is correct"}
+Child's answer: ${JSON.stringify(ans)}
+Rules: correct=true if the answer is relevant and right for the question (a short answer like "blue" or "yes" counts as correct). correct=false if it is off-topic, wrong, empty or not English.
+Return only JSON: {"correct":boolean,"feedback_vi":"one short warm sentence in Vietnamese for the parent/child, saying what was good or what to fix","better":"one short, natural full-sentence English answer the child could say, built from the child's own content when possible"}`,{modelTier:"quick",cache:false});
+   if(!r||typeof r.correct!=="boolean")r=null;
+  }catch(e){r=null}
+ }
+ if(!r)r=ruleGrade(it,ans);
+ const better=String(r.better||it.a);
+ results[idx]={it,ans,correct:!!r.correct,better};
+ $("verdict").className="verdict show "+(r.correct?"ok":"bad");
+ $("vTitle").textContent=r.correct?"Đúng rồi! Giỏi quá!":"Chưa đúng, thử lại nhé!";
+ $("vFeed").textContent=String(r.feedback_vi||"");$("vModel").textContent=better;
+ try{$("verdict").scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
+ await say(r.correct?"Great job! "+better:"Good try! You can say: "+better);
+}
+$("retry").addEventListener("click",()=>{if(rec){try{rec.abort()}catch(_){}rec=null}graded=false;$("verdict").className="verdict";clearAnswer();say(list[idx].q)});
+$("skip").addEventListener("click",()=>{results[idx]={it:list[idx],ans:"",correct:false,better:list[idx].a,skipped:true};advance()});
+$("next").addEventListener("click",()=>{if(!results[idx])results[idx]={it:list[idx],ans:"",correct:false,better:list[idx].a,skipped:true};advance()});
+$("stopAll").addEventListener("click",finish);
+function advance(){if(listening&&dict)dict.stop().catch(()=>{});if(rec){try{rec.abort()}catch(_){}rec=null}setListen(false);$("typeIn").blur();idx++;idx<list.length?show():finish()}
+
+function finish(){
+ if(rec){try{rec.abort()}catch(_){}rec=null}hush();$("typeIn").blur();
+ const done=results.filter(Boolean),ok=done.filter(r=>r.correct).length,n=done.length;
+ $("interview").hidden=true;$("summary").hidden=false;window.scrollTo(0,0);
+ $("scoreBig").textContent=ok+"/"+n;
+ const p=n?ok/n:0;$("scoreTitle").textContent=p>=.8?"Xuất sắc!":p>=.5?"Làm tốt lắm!":"Cố lên, luyện thêm nhé!";
+ $("scoreSub").textContent=n?`Bé trả lời đúng ${Math.round(p*100)}% số câu đã hỏi.`:"Chưa có câu nào được trả lời.";
+ const by={};done.forEach(r=>{const t=r.it.topic;by[t]=by[t]||[0,0];by[t][1]++;if(r.correct)by[t][0]++});
+ $("bars").innerHTML=Object.entries(by).map(([t,[a,b]])=>`<div class="bar"><span>${esc(t)}</span><b><i style="width:${a/b*100}%"></i></b><span>${a}/${b}</span></div>`).join("");
+ $("rows").innerHTML=done.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.it.q)}</td><td>${r.ans?esc(r.ans):"<span class='note'>(bỏ qua)</span>"}</td><td class="tag ${r.correct?"ok":"bad"}">${r.correct?"Đúng":"Chưa đúng"}</td><td>${esc(r.better)}</td></tr>`).join("");
+ $("redoWrong").disabled=!done.some(r=>!r.correct);
+ if(n)say(p>=.5?`You got ${ok} out of ${n}. Well done!`:`You got ${ok} out of ${n}. Let's practice again!`);
+}
+$("redoWrong").addEventListener("click",()=>begin(results.filter(r=>r&&!r.correct).map(r=>r.it)));
+$("restart").addEventListener("click",()=>{$("summary").hidden=true;$("setup").hidden=false});
+$("copyRes").addEventListener("click",()=>{
+ const txt=$("scoreBig").textContent+"\n"+results.filter(Boolean).map((r,i)=>`${i+1}. ${r.it.q}\n   Trả lời: ${r.ans||"(bỏ qua)"}\n   Kết quả: ${r.correct?"Đúng":"Chưa đúng"}\n   Câu mẫu: ${r.better}`).join("\n");
+ const ok=()=>{$("copyRes").textContent="Đã sao chép"},bad=()=>{$("copyRes").textContent="Không sao chép được"};
+ try{navigator.clipboard.writeText(txt).then(ok,bad)}catch(e){bad()}});
+
+/* ---------- capabilities ---------- */
+const isApple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(!srOK){$("mic").setAttribute("for","typeIn");$("ipadHelp").hidden=false}micMode();
+function capText(){
+ return [tts?"Giọng đọc Claude: bật":(SS?"Giọng đọc: giọng của trình duyệt":"Giọng đọc: không có"),
+  dict?"Micro: bật":srOK?"Micro: nhận giọng của trình duyệt":(isApple?"Micro: dùng micro trên bàn phím iPad":"Micro: dùng đọc chính tả của bàn phím / hệ điều hành"),
+  sample?"Chấm bằng Claude: bật":"Chấm theo từ khóa"].join(" · ")}
+$("capNote").textContent=capText();
+(async()=>{
+ const w=window.claude;
+ const get=n=>{if(!w||!w.use)return Promise.resolve(null);
+  return Promise.race([Promise.resolve(w.use(n)).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15000))])};
+ const [a,b,c]=await Promise.all([get("tts"),get("dictation"),get("sample")]);
+ tts=a;sample=c;
+ if(tts&&tts.onState)try{tts.onState(({state})=>{if(state==="speaking")ttsStarted=true})}catch(e){}
+ if(b){dict=b;$("mic").removeAttribute("for");$("ipadHelp").hidden=true;$("mic").classList.remove("go");
+  dict.onPartial(({text})=>{partial=text;renderSaid()});
+  dict.onFinal(({text})=>{buf=(buf+" "+text).trim();partial="";renderSaid()});
+  dict.onState(({state})=>setListen(state==="listening"));
+  setListen(false);
+ }
+ $("capNote").textContent=capText();
+})();
+}
+</script>
+</body>
+</html>
